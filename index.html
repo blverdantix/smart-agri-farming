@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>B.L Verdantix — AI-Powered Agriculture</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <!-- Leaflet (for services map) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.css">
+  <!-- Main CSS -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ═══════════════════════════════════ HEADER ═══════════════════════════════════ -->
+<header id="header">
+  <div class="logo" onclick="showSection('home')">
+    <img src="https://img.sanishtech.com/u/63f55ae45eaff964b9d639d5467b58b4.png" alt="B.L Verdantix">
+    <div class="logo-text">
+      <h2>B.L Verdantix</h2>
+      <span>Agri Solutions</span>
+    </div>
+  </div>
+
+  <nav id="navMenu">
+    <a href="#" onclick="showSection('home')">Home</a>
+    <a href="#" onclick="showSection('about')">About Us</a>
+    <a href="#" onclick="showSection('services')">Services</a>
+    <a href="#" onclick="showSection('scanner')">AI Doctor</a>
+    <a href="#" onclick="showSection('contact')">Contact</a>
+  </nav>
+
+  <a href="#" class="profile-btn" title="Profile" onclick="showSection('contact')">
+    <i class="fas fa-user"></i>
+  </a>
+
+  <div class="hamburger" id="hamburger">
+    <span></span><span></span><span></span>
+  </div>
+</header>
+
+<div class="overlay" id="overlay"></div>
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PAGE: HOME                                              -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-particles" id="particles"></div>
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-leaf"></i>
+        <span>AI-Powered Plant Care</span>
+      </div>
+      <h1>Identify Plants &amp;<br>Diseases Instantly</h1>
+      <p>Snap a photo and get instant plant identification, disease diagnosis, and expert care advice powered by advanced AI technology.</p>
+      <div class="hero-buttons">
+        <a href="#" class="btn btn-primary" onclick="showSection('scanner')">
+          <i class="fas fa-camera"></i> Scan Now
+        </a>
+        <a href="#" class="btn btn-outline" onclick="showSection('about')">
+          Learn More <i class="fas fa-arrow-right"></i>
+        </a>
+      </div>
+    </div>
+    <div class="hero-scroll-hint">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="section bg-white">
+    <div class="section-header">
+      <span class="section-badge">Key Features</span>
+      <h2>Everything You Need for Smart Farming</h2>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-seedling"></i></div>
+        <h3>Plant Identification</h3>
+        <p>Identify 17,000+ plant species with 98% accuracy using advanced AI recognition technology.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-stethoscope"></i></div>
+        <h3>Disease Detection</h3>
+        <p>Diagnose plant diseases and pests early to save your crops with instant treatment recommendations.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-pills"></i></div>
+        <h3>Treatment Guide</h3>
+        <p>Get organic and chemical treatment options with detailed instructions for plant recovery.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-mobile-alt"></i></div>
+        <h3>Mobile Friendly</h3>
+        <p>Scan plants anywhere, anytime with our mobile-optimized interface and camera integration.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-language"></i></div>
+        <h3>Bilingual Support</h3>
+        <p>Available in Hindi and English to serve farmers across India with local language support.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-history"></i></div>
+        <h3>Scan History</h3>
+        <p>Track your plant health over time and access previous diagnoses and recommendations.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- AI STATS -->
+  <section class="ai-section">
+    <div class="ai-container">
+      <div class="ai-content">
+        <span class="section-badge">Our Technology</span>
+        <h2>Advanced AI Plant Recognition</h2>
+        <p>Our cutting-edge AI has been trained on millions of plant images to provide the most accurate identification and disease detection available.</p>
+        <p>Powered by Plant.id's revolutionary technology, we help farmers, gardeners, and plant enthusiasts care for their plants with professional-grade diagnostics.</p>
+        <div class="ai-stats">
+          <div class="stat-item"><div class="stat-num">17K+</div><div class="stat-lbl">Plant Species</div></div>
+          <div class="stat-item"><div class="stat-num">98%</div><div class="stat-lbl">Accuracy Rate</div></div>
+          <div class="stat-item"><div class="stat-num">10K+</div><div class="stat-lbl">Diseases Detected</div></div>
+          <div class="stat-item"><div class="stat-num">24/7</div><div class="stat-lbl">Available</div></div>
+        </div>
+      </div>
+      <div class="ai-image">
+        <img src="https://images.unsplash.com/photo-1530836369250-ef72a3f5cda8?w=800" alt="AI Plant Recognition">
+        <div class="ai-image-badge"><i class="fas fa-robot"></i> AI Powered</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="section bg-white">
+    <div class="section-header">
+      <span class="section-badge">Simple Process</span>
+      <h2>How It Works</h2>
+      <p class="section-sub">Get plant identification and disease diagnosis in three simple steps</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step-card">
+        <div class="step-line"></div>
+        <div class="step-num">01</div>
+        <div class="step-icon"><i class="fas fa-camera"></i></div>
+        <h3>Take a Photo</h3>
+        <p>Capture a clear image of your plant's leaves, flowers, or affected areas using your phone camera.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">02</div>
+        <div class="step-icon"><i class="fas fa-brain"></i></div>
+        <h3>AI Analysis</h3>
+        <p>Our advanced AI instantly analyzes the image to identify the plant species and detect any diseases.</p>
+      </div>
+      <div class="step-card">
+        <div class="step-num">03</div>
+        <div class="step-icon"><i class="fas fa-clipboard-check"></i></div>
+        <h3>Get Results</h3>
+        <p>Receive detailed identification, diagnosis, and treatment recommendations in seconds.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOLUTIONS -->
+  <section class="section bg-cream">
+    <div class="section-header">
+      <span class="section-badge">What We Identify</span>
+      <h2>Comprehensive Plant Database</h2>
+    </div>
+    <div class="solutions-grid">
+      <div class="solution-card">
+        <div class="solution-img-wrap">
+          <img src="https://images.unsplash.com/photo-1464226184884-fa280b87c399?w=800" alt="Crops">
+        </div>
+        <div class="solution-body">
+          <h3>Crops &amp; Vegetables</h3>
+          <p>Identify and diagnose diseases in wheat, rice, tomatoes, potatoes, and more agricultural species.</p>
+          <a href="#" class="solution-link" onclick="showSection('scanner')">Scan Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="solution-img-wrap">
+          <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?w=800" alt="Fruits">
+        </div>
+        <div class="solution-body">
+          <h3>Fruits &amp; Trees</h3>
+          <p>Recognize fruit plants, detect diseases in apple, mango, citrus trees and get expert care recommendations.</p>
+          <a href="#" class="solution-link" onclick="showSection('scanner')">Scan Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+      <div class="solution-card">
+        <div class="solution-img-wrap">
+          <img src="https://images.unsplash.com/photo-1466781783364-36c955e42a7f?w=800" alt="Flowers">
+        </div>
+        <div class="solution-body">
+          <h3>Flowers &amp; Ornamentals</h3>
+          <p>Identify decorative plants, flowers, and garden species with detailed care guides and pest management.</p>
+          <a href="#" class="solution-link" onclick="showSection('scanner')">Scan Now <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECOGNITION SLIDER -->
+  <section class="recognition-section">
+    <div class="section-header light">
+      <span class="section-badge light">Our Journey</span>
+      <h2>Recognition &amp; Expert Talks</h2>
+    </div>
+    <div class="slider-container">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/56ed489249e5d65614f535f7f48f830f.jpeg" alt=""><div class="slider-body"><strong>Bhajan Lal (Founder)</strong><p>1945 – 2002</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/413f86c08cb8a29c98f98bdd7298ada3.jpeg" alt=""><div class="slider-body"><strong>B.L Verdantix Store</strong><p>Mawana, Meerut</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/ec93ec6ecffe5d405cca45f01e0d38d4.png" alt=""><div class="slider-body"><strong>B.L Verdantix</strong></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/365d727030ef13a66748d52a6b62064b.jpg" alt=""><div class="slider-body"><strong>Karan Chaudhary</strong><p>CEO</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/7ada9fd46dce1889e233951a8d47b0d7.jpeg" alt=""><div class="slider-body"><strong>CCSU Meerut</strong></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/dec586def8acc729f695d05416ec8389.jpeg" alt=""><div class="slider-body"><strong>Bhajan Lal</strong><p>1945 – 2002</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/721f264ef254dd7902fa17f57070b936.jpeg" alt=""><div class="slider-body"><strong>B.L Verdantix Store</strong></div></div>
+        <!-- Duplicate for seamless loop -->
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/56ed489249e5d65614f535f7f48f830f.jpeg" alt=""><div class="slider-body"><strong>Bhajan Lal (Founder)</strong><p>1945 – 2002</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/413f86c08cb8a29c98f98bdd7298ada3.jpeg" alt=""><div class="slider-body"><strong>B.L Verdantix Store</strong><p>Mawana, Meerut</p></div></div>
+        <div class="slider-card"><img src="https://img.sanishtech.com/u/365d727030ef13a66748d52a6b62064b.jpg" alt=""><div class="slider-body"><strong>Karan Chaudhary</strong><p>CEO</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAP -->
+  <section class="section bg-white">
+    <div class="map-container">
+      <div class="map-image">
+        <img src="https://img.sanishtech.com/u/4833e85e85b532e06a9da6ed217f542a.png" alt="India Map">
+      </div>
+      <div class="map-content">
+        <span class="section-badge">Our Reach</span>
+        <h2>Actively Working In</h2>
+        <ul class="map-list">
+          <li><i class="fas fa-map-marker-alt"></i> Uttar Pradesh</li>
+          <li><i class="fas fa-map-marker-alt"></i> Punjab</li>
+          <li><i class="fas fa-map-marker-alt"></i> Haryana</li>
+          <li><i class="fas fa-map-marker-alt"></i> Uttarakhand</li>
+          <li><i class="fas fa-map-marker-alt"></i> Bihar</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-home -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PAGE: ABOUT                                             -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-badge light">Our Story</span>
+      <h1>Transforming Agriculture<br>for a Sustainable Future</h1>
+      <p>We empower farmers with innovative technology, smart advisory services, and sustainable solutions.</p>
+    </div>
+  </section>
+
+  <!-- MISSION -->
+  <section class="section bg-white">
+    <div class="mission-grid">
+      <div class="mission-text">
+        <span class="section-badge">Mission</span>
+        <h2>Our Mission</h2>
+        <p>At B.L Verdantix Agri Technologies, we are dedicated to revolutionizing agriculture through innovation, technology, and sustainability.</p>
+        <p>We work closely with farmers to provide smart advisory services, crop protection solutions, and data-driven insights that improve productivity while protecting our planet's natural resources.</p>
+        <p>Our commitment is to create a sustainable agricultural ecosystem that benefits farmers, consumers, and the environment for generations to come.</p>
+      </div>
+      <div class="mission-image">
+        <img src="https://images.unsplash.com/photo-1625246333195-78d9c38ad449?w=800" alt="Mission">
+      </div>
+    </div>
+  </section>
+
+  <!-- VALUES -->
+  <section class="section bg-cream">
+    <div class="section-header">
+      <span class="section-badge">Core Values</span>
+      <h2>The Principles That Guide Us</h2>
+    </div>
+    <div class="values-grid">
+      <div class="value-card"><div class="value-icon">🌱</div><h3>Sustainability</h3><p>Prioritizing environmental protection and sustainable farming in all our solutions.</p></div>
+      <div class="value-card"><div class="value-icon">💡</div><h3>Innovation</h3><p>Continuously developing cutting-edge technologies to solve modern agricultural challenges.</p></div>
+      <div class="value-card"><div class="value-icon">🤝</div><h3>Partnership</h3><p>Building strong relationships with farmers and stakeholders across the agricultural value chain.</p></div>
+      <div class="value-card"><div class="value-icon">📊</div><h3>Data-Driven</h3><p>Leveraging data analytics and AI to provide actionable insights for better farming decisions.</p></div>
+      <div class="value-card"><div class="value-icon">🌍</div><h3>Global Impact</h3><p>Creating positive change in agricultural communities worldwide.</p></div>
+      <div class="value-card"><div class="value-icon">✅</div><h3>Quality</h3><p>Maintaining the highest standards in all our products, services, and customer interactions.</p></div>
+    </div>
+  </section>
+
+  <!-- STATS -->
+  <section class="stats-band">
+    <div class="stats-grid">
+      <div class="stat-band-item"><h3>10,000+</h3><p>Farmers Served</p></div>
+      <div class="stat-band-item"><h3>50+</h3><p>Crop Types Supported</p></div>
+      <div class="stat-band-item"><h3>95%</h3><p>Customer Satisfaction</p></div>
+      <div class="stat-band-item"><h3>24/7</h3><p>Expert Support</p></div>
+    </div>
+  </section>
+
+  <!-- JOURNEY TIMELINE -->
+  <section class="section bg-white">
+    <div class="section-header">
+      <span class="section-badge">Timeline</span>
+      <h2>Our Journey</h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-year">2000</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h3>The Idea</h3><p>Vision by Mr. Bhajan Lal to transform agricultural practices and empower farmers.</p></div>
+      </div>
+      <div class="tl-item right">
+        <div class="tl-year">2024</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h3>Legacy Continues</h3><p>New leadership maintained founder's vision while embracing modern technology.</p></div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-year">2025</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h3>Digital Transformation</h3><p>Launched AI-powered crop advisory services and mobile applications for farmers.</p></div>
+      </div>
+      <div class="tl-item right">
+        <div class="tl-year">2026</div>
+        <div class="tl-dot"></div>
+        <div class="tl-card"><h3>Expanding Horizons</h3><p>Scaling operations nationwide with innovative sustainable agriculture solutions.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEADERSHIP -->
+  <section class="section bg-cream">
+    <div class="section-header">
+      <span class="section-badge">Leadership</span>
+      <h2>Meet Our Leaders</h2>
+    </div>
+    <div class="leaders-grid">
+      <div class="leader-card">
+        <div class="leader-img" style="background-image:url('https://img.sanishtech.com/u/e0a761d95fa1d8675f7606d45e574b54.jpeg')"></div>
+        <h3>Mr Bhajan Lal</h3><p>Founder · 1945–2002</p>
+        <a href="https://www.linkedin.com/in/b-l-verdantix-ba21343a9" class="leader-linkedin"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div class="leader-card">
+        <div class="leader-img" style="background-image:url('https://img.sanishtech.com/u/080345d2a93af06cbdb2e44cd17764d6.jpg')"></div>
+        <h3>Mr Karan Kumar</h3><p>CEO · B.Tech, Agra</p>
+        <a href="https://www.linkedin.com/in/karan-chaudhary-23494a31a" class="leader-linkedin"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div class="leader-card">
+        <div class="leader-img" style="background-image:url('https://img.sanishtech.com/u/85ee08565303f260b9085407e5e34785.jpeg')"></div>
+        <h3>Mr Aman Gupt</h3><p>B.Tech (CS) · Maharajganj</p>
+        <a href="https://www.linkedin.com/in/aman-gupt-b1480a313" class="leader-linkedin"><i class="fab fa-linkedin"></i></a>
+      </div>
+      <div class="leader-card">
+        <div class="leader-img" style="background-image:url('https://img.sanishtech.com/u/c897353ae7ea746fee1b4ffecd65549e.jpeg')"></div>
+        <h3>Mr Prashant Kumar</h3><p>B.Tech (AG) · Bijnor</p>
+        <a href="https://www.linkedin.com/in/prashant-saini-712759370" class="leader-linkedin"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- TEAM -->
+  <section class="section bg-white">
+    <div class="section-header">
+      <span class="section-badge">Team</span>
+      <h2>Our Team</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-img" style="background-image:url('https://img.sanishtech.com/u/cfba41ca960e20a89950de71b1f02804.jpeg')"></div>
+        <h3>Mr Harshit Chaudhary</h3><p>B.Tech (AG) · Bijnor</p>
+      </div>
+      <div class="team-card">
+        <div class="team-img" style="background-image:url('https://img.sanishtech.com/u/2de19e8d6564fb975dbb67055a00e1bd.jpeg')"></div>
+        <h3>Mr Nishant Chauhan</h3><p>B.Tech (AG) · Itabha</p>
+        <a href="https://www.linkedin.com/in/nishant-chauhan-2a7951386" class="leader-linkedin"><i class="fab fa-linkedin"></i></a>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-about -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PAGE: SERVICES                                          -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="page-services" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-badge light">Services</span>
+      <h1>Smart Farming<br>Solutions</h1>
+      <p>GPS Land Calculator and Agriculture Calculators — powered by data for Indian farmers.</p>
+    </div>
+  </section>
+
+  <!-- SERVICE TABS -->
+  <div class="svc-tabs-wrap">
+    <div class="svc-tabs">
+      <button class="svc-tab active" onclick="switchSvc('gps',this)">🗺️ Land Area Calculator</button>
+      <button class="svc-tab" onclick="switchSvc('agri',this)">🌱 Agriculture Calculators</button>
+    </div>
+  </div>
+
+  <!-- GPS PANEL -->
+  <div class="svc-panel active" id="svc-gps">
+    <div class="gps-layout">
+      <aside class="gps-sidebar">
+        <div class="sidebar-instr">
+          <h4>📋 How to Use:</h4>
+          <ol>
+            <li>Search your location or use GPS</li>
+            <li>Click "Start Measuring" button</li>
+            <li>Click boundary points on the map</li>
+            <li>Return to first point to close polygon</li>
+          </ol>
+        </div>
+        <div class="gps-input-row">
+          <label>📍 Search Location</label>
+          <input type="text" id="searchLocation" placeholder="e.g. Meerut, Uttar Pradesh" onkeypress="if(event.key==='Enter') searchLoc()">
+        </div>
+        <div class="gps-btns">
+          <button class="gps-btn primary" onclick="searchLoc()"><i class="fas fa-search"></i> Search</button>
+          <button class="gps-btn success" onclick="getCurrentLoc()"><i class="fas fa-crosshairs"></i> My Location</button>
+          <div class="gps-loading" id="gpsLoading">⏳ Loading...</div>
+          <button class="gps-btn warning" onclick="startDraw()"><i class="fas fa-pencil-alt"></i> Start Measuring</button>
+          <button class="gps-btn danger" onclick="clearMap()"><i class="fas fa-trash"></i> Clear All</button>
+        </div>
+        <div class="gps-result" id="gpsResult">
+          <div class="gps-res-row"><span>Area (Sq. Meter)</span><strong id="resSqM">0</strong></div>
+          <div class="gps-res-row"><span>Area (Acre)</span><strong id="resAcre">0</strong></div>
+          <div class="gps-res-row"><span>Area (Hectare)</span><strong id="resHect">0</strong></div>
+          <div class="gps-res-row"><span>Area (Bigha)</span><strong id="resBigha">0</strong></div>
+          <div class="gps-res-row"><span>Perimeter (m)</span><strong id="resPerim">0</strong></div>
+        </div>
+      </aside>
+      <div class="gps-map-wrap"><div id="map"></div></div>
+    </div>
+  </div>
+
+  <!-- AGRI PANEL -->
+  <div class="svc-panel" id="svc-agri">
+    <div class="agri-tabs">
+      <button class="agri-tab active" onclick="openAgri('fertilizer',this)">🌾 Fertilizer</button>
+      <button class="agri-tab" onclick="openAgri('irrigation',this)">💧 Irrigation</button>
+      <button class="agri-tab" onclick="openAgri('bulk',this)">📊 Bulk Density</button>
+      <button class="agri-tab" onclick="openAgri('tree',this)">🌳 Tree Dose</button>
+      <button class="agri-tab" onclick="openAgri('area',this)">📏 Area Converter</button>
+    </div>
+
+    <!-- Fertilizer -->
+    <div id="agri-fertilizer" class="agri-content active">
+      <h2 class="calc-title">🌾 Fertilizer Calculator</h2>
+      <div class="form-row">
+        <div class="form-group"><label>State *</label><select id="stateSelect" onchange="loadDist()"><option value="">-- Choose State --</option></select></div>
+        <div class="form-group"><label>District *</label><select id="distSelect"><option value="">-- Choose District --</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Crop *</label><select id="cropSelect"><option value="">-- Choose Crop --</option></select></div>
+        <div class="form-group"><label>Soil Type *</label><select id="soilSelect"><option value="">-- Choose Soil --</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Area (Acres)</label><input type="number" id="fAcres" placeholder="0" step="0.01" oninput="convArea('acres')"></div>
+        <div class="form-group"><label>Area (Hectares)</label><input type="number" id="fHect" placeholder="0" step="0.01" oninput="convArea('hectares')"></div>
+        <div class="form-group"><label>Area (Bigha)</label><input type="number" id="fBigha" placeholder="0" step="0.01" oninput="convArea('bigha')"></div>
+      </div>
+      <button class="calc-btn" onclick="calcFert()">Calculate Requirement</button>
+      <div id="fertResult" class="result-box"></div>
+    </div>
+
+    <!-- Irrigation -->
+    <div id="agri-irrigation" class="agri-content">
+      <h2 class="calc-title">💧 Irrigation Calculator</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Crop *</label><select id="irrigCrop"><option value="">-- Choose Crop --</option><option value="wheat">Wheat</option><option value="rice">Rice</option><option value="cotton">Cotton</option><option value="sugarcane">Sugarcane</option><option value="maize">Maize</option><option value="vegetables">Vegetables</option></select></div>
+        <div class="form-group"><label>Method *</label><select id="irrigMethod"><option value="">-- Choose Method --</option><option value="drip">Drip Irrigation</option><option value="sprinkler">Sprinkler</option><option value="flood">Flood / Surface</option><option value="furrow">Furrow</option></select></div>
+      </div>
+      <div class="form-row">
+        <div class="form-group"><label>Area (Acres) *</label><input type="number" id="irrigArea" placeholder="Enter area"></div>
+        <div class="form-group"><label>Soil Type *</label><select id="irrigSoil"><option value="sandy">Sandy</option><option value="loamy">Loamy</option><option value="clay">Clay</option></select></div>
+      </div>
+      <button class="calc-btn" onclick="calcIrrig()">Calculate Irrigation Needs</button>
+      <div id="irrigResult" class="result-box"></div>
+    </div>
+
+    <!-- Bulk Density -->
+    <div id="agri-bulk" class="agri-content">
+      <h2 class="calc-title">📊 Bulk Density Calculator</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Soil Weight (grams) *</label><input type="number" id="soilW" placeholder="Weight in grams" step="0.01"></div>
+        <div class="form-group"><label>Soil Volume (cm³) *</label><input type="number" id="soilV" placeholder="Volume in cm³" step="0.01"></div>
+      </div>
+      <p class="info-note"><strong>Formula:</strong> Bulk Density = Weight ÷ Volume (g/cm³)</p>
+      <button class="calc-btn" onclick="calcBulk()">Calculate Bulk Density</button>
+      <div id="bulkResult" class="result-box"></div>
+    </div>
+
+    <!-- Tree Dose -->
+    <div id="agri-tree" class="agri-content">
+      <h2 class="calc-title">🌳 Tree Fertilizer Dose</h2>
+      <label style="font-weight:600;color:var(--green-dark);display:block;margin-bottom:10px;">Select Tree Type *</label>
+      <div class="tree-grid" id="treeGrid"></div>
+      <div class="form-row">
+        <div class="form-group"><label>Tree Age (Days) *</label><input type="number" id="treeAge" placeholder="Age in days"></div>
+        <div class="form-group"><label>Number of Trees</label><input type="number" id="treeCnt" placeholder="1" value="1"></div>
+      </div>
+      <button class="calc-btn" onclick="calcTree()">Calculate Tree Dose</button>
+      <div id="treeResult" class="result-box"></div>
+    </div>
+
+    <!-- Area Converter -->
+    <div id="agri-area" class="agri-content">
+      <h2 class="calc-title">📏 Area Converter</h2>
+      <div class="form-row">
+        <div class="form-group"><label>Enter Value *</label><input type="number" id="areaVal" placeholder="Enter value" step="0.0001" oninput="convAllAreas()"></div>
+        <div class="form-group"><label>From Unit *</label>
+          <select id="areaFromUnit" onchange="convAllAreas()">
+            <option value="acre">Acre</option><option value="hectare">Hectare</option><option value="bigha">Bigha</option>
+            <option value="sqmeter">Square Meter</option><option value="sqfoot">Square Feet</option>
+            <option value="katha">Katha</option><option value="guntha">Guntha</option><option value="biswa">Biswa</option>
+          </select>
+        </div>
+      </div>
+      <div id="areaResult" class="result-box"></div>
+    </div>
+  </div>
+
+</div><!-- /page-services -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PAGE: PLANT SCANNER                                     -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="page-scanner" class="page">
+
+  <section class="page-hero scanner-hero">
+    <div class="page-hero-content">
+      <span class="section-badge light">AI Doctor</span>
+      <h1>Plant Disease<br>Scanner</h1>
+      <p>Upload a photo for instant AI-powered plant identification and disease diagnosis.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white scanner-section">
+    <div class="scanner-wrap">
+
+      <!-- Upload Zone -->
+      <div id="uploadZone" class="upload-zone">
+        <input type="file" id="fileInput" accept="image/*">
+        <div class="upload-content">
+          <div class="upload-icon">📸</div>
+          <h3>Drop your plant photo here</h3>
+          <p>or click to choose from camera / gallery</p>
+          <span class="upload-hint">Supports JPG, PNG</span>
+        </div>
+      </div>
+
+      <!-- Preview -->
+      <div id="previewWrap" class="preview-wrap hidden">
+        <img id="previewImg" alt="Preview">
+        <button onclick="resetScan()" class="change-btn"><i class="fas fa-redo"></i> Change Photo</button>
+      </div>
+
+      <!-- Scan Button -->
+      <button id="scanBtn" onclick="doScan()" disabled class="scan-btn">
+        <i class="fas fa-search"></i> Scan Plant
+      </button>
+
+      <!-- Loading -->
+      <div id="scanLoading" class="scan-loading hidden">
+        <div class="scan-spinner">🌿</div>
+        <p>Analyzing your plant...</p>
+      </div>
+
+      <!-- Results -->
+      <div id="scanResults" class="scan-results hidden">
+        <div id="healthBanner" class="health-banner">
+          <span id="healthIcon" class="health-icon">🌱</span>
+          <div class="health-text">
+            <h2 id="plantName">Plant Name</h2>
+            <p id="plantType">Type</p>
+          </div>
+          <span id="healthBadge" class="health-badge">Status</span>
+        </div>
+
+        <div class="care-grid">
+          <div class="care-item"><span class="care-emoji">💧</span><div class="care-label">Watering</div><div id="resWater" class="care-val">—</div></div>
+          <div class="care-item"><span class="care-emoji">☀️</span><div class="care-label">Light</div><div id="resLight" class="care-val">—</div></div>
+          <div class="care-item"><span class="care-emoji">🌱</span><div class="care-label">Soil</div><div id="resSoil" class="care-val">—</div></div>
+        </div>
+
+        <div class="problems-box">
+          <h3><i class="fas fa-exclamation-triangle"></i> Detected Problems</h3>
+          <div id="problemsList"></div>
+        </div>
+
+        <button onclick="fullReset()" class="reset-scan-btn"><i class="fas fa-redo"></i> New Scan</button>
+      </div>
+
+    </div>
+  </section>
+
+</div><!-- /page-scanner -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- PAGE: CONTACT                                           -->
+<!-- ════════════════════════════════════════════════════════ -->
+<div id="page-contact" class="page">
+
+  <section class="page-hero">
+    <div class="page-hero-content">
+      <span class="section-badge light">Get In Touch</span>
+      <h1>Contact Us</h1>
+      <p>Connect with us for Agriculture, Calculators, and Scan Photo Solutions.</p>
+    </div>
+  </section>
+
+  <section class="section bg-white">
+    <div class="contact-grid">
+
+      <!-- Info -->
+      <div class="contact-info-card">
+        <h2>Contact Information</h2>
+        <div class="ci-item"><i class="fas fa-envelope"></i><div><h4>Email</h4><a href="mailto:b.l.verdantix2026@gmail.com">b.l.verdantix2026@gmail.com</a></div></div>
+        <div class="ci-item"><i class="fas fa-phone"></i><div><h4>Phone</h4><a href="tel:+919058545076">+91 90585 45076</a></div></div>
+        <div class="ci-item"><i class="fas fa-map-marker-alt"></i><div><h4>Location</h4><p>CCS University, Meerut, UP, India</p></div></div>
+        <div class="ci-item"><i class="fas fa-clock"></i><div><h4>Hours</h4><p>Mon–Sat: 9AM–6PM</p></div></div>
+        <div class="contact-why">
+          <h4>Why Choose Us?</h4>
+          <p>✓ Expert agriculture consulting</p>
+          <p>✓ AI Scan-Photo solutions</p>
+          <p>✓ Data-driven analytics</p>
+          <p>✓ Dedicated support team</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="contact-form-card">
+        <h2>Send Us a Message</h2>
+        <div class="form-msg success" id="msgSuccess">✅ Thank you! We'll respond within 24 hours.</div>
+        <div class="form-msg error" id="msgError">❌ Something went wrong. Please try again.</div>
+        <form id="contactForm">
+          <div class="form-group"><label>Your Name *</label><input type="text" id="cName" placeholder="Full name" required></div>
+          <div class="form-group"><label>Your Email *</label><input type="email" id="cEmail" placeholder="your@email.com" required></div>
+          <div class="form-group"><label>Message *</label><textarea id="cMsg" rows="5" placeholder="How can we help?" required></textarea></div>
+          <button type="submit" id="submitBtn" class="calc-btn full">Send Message <i class="fas fa-paper-plane"></i></button>
+        </form>
+      </div>
+
+    </div>
+
+    <!-- Services Features -->
+    <div class="contact-features">
+      <h2 class="text-center mt-60">Our Services</h2>
+      <div class="cf-grid">
+        <div class="cf-card"><div class="cf-icon">🌱</div><h3>Crop Analytics</h3><p>Data-driven insights for better crop management</p></div>
+        <div class="cf-card"><div class="cf-icon">💧</div><h3>Water Management</h3><p>Smart irrigation and resource optimization</p></div>
+        <div class="cf-card"><div class="cf-icon">🌤️</div><h3>Climate Solutions</h3><p>Weather-resilient farming strategies</p></div>
+        <div class="cf-card"><div class="cf-icon">📊</div><h3>Advisory Services</h3><p>Expert consultation for sustainable practices</p></div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /page-contact -->
+
+
+<!-- ════════════════════════════════════════════════════════ -->
+<!-- SHARED FOOTER                                           -->
+<!-- ════════════════════════════════════════════════════════ -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="https://img.sanishtech.com/u/60f514c8fab666d77806350e7e12f02c.png" alt="B.L Verdantix">
+      <p>Smart • Sustainable • Innovative Agriculture Solutions</p>
+      <div class="social-icons">
+        <a href="https://www.instagram.com/b.l.verdantixagri2026"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.linkedin.com/in/b-l-verdantix-ba21343a9"><i class="fab fa-linkedin"></i></a>
+        <a href="https://x.com/verdantixa97632"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.facebook.com/share/1KC5CAfjHD/"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.youtube.com/@B.LVerdantix"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <a href="#" onclick="showSection('home')">Home</a>
+      <a href="#" onclick="showSection('about')">About Us</a>
+      <a href="#" onclick="showSection('services')">Our Services</a>
+      <a href="#" onclick="showSection('scanner')">AI Doctor</a>
+      <a href="#" onclick="showSection('contact')">Contact</a>
+    </div>
+    <div class="footer-col">
+      <h4>Services</h4>
+      <a href="#" onclick="showSection('scanner')">Plant Scanner</a>
+      <a href="#" onclick="showSection('services')">Land Calculator</a>
+      <a href="#" onclick="showSection('services')">Fertilizer Calc</a>
+      <a href="#" onclick="showSection('services')">Irrigation Calc</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a href="tel:+919058545076">📞 +91 90585 45076</a>
+      <a href="mailto:b.l.verdantix2026@gmail.com">✉️ b.l.verdantix2026@gmail.com</a>
+      <a href="https://maps.app.goo.gl/zS5ygzcMFFMb6kZCA">📍 CCS University, Meerut</a>
+    </div>
+  </div>
+  <div class="footer-copy">
+    © 2026 B.L Verdantix Agri Technologies. All Rights Reserved. | Powered by AI 🌿
+  </div>
+</footer>
+
+<!-- AI CHATBOT -->
+<button class="chat-fab" id="chatFab">✨</button>
+<div class="chat-window" id="chatWindow">
+  <div class="chat-header">
+    <h3><span class="chat-avatar">🤖</span> किसान सहायता AI</h3>
+    <button id="chatClose">✕</button>
+  </div>
+  <div class="chat-messages" id="chatMessages">
+    <div class="chat-msg bot"><div class="bubble">🌾 नमस्ते! मैं आपकी सहायता के लिए यहाँ हूँ। कृपया अपनी समस्या पूछें।</div></div>
+  </div>
+  <div class="chat-input-row">
+    <input type="text" id="chatInput" placeholder="अपनी समस्या यहाँ लिखें...">
+    <button id="chatSend">➤</button>
+  </div>
+</div>
+
+<!-- Scripts -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script src="https://unpkg.com/leaflet-draw@1.0.4/dist/leaflet.draw.js"></script>
+<script src="https://unpkg.com/@turf/turf@6.5.0/turf.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
